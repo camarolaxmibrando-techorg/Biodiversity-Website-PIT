@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodiversity Loss in the Philippines</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8f3;
+            color: #263b2c;
+            line-height: 1.7;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            background: #173f32;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #a8d5a2;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 550px;
+            background:
+                linear-gradient(rgba(12, 42, 30, 0.72),
+                rgba(12, 42, 30, 0.75)),
+                url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 80px 10%;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 28px;
+        }
+
+        .hero button {
+            padding: 13px 25px;
+            background: #a8d5a2;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #173f32;
+        }
+
+        .hero button:hover {
+            background: white;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 75px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: #20543e;
+        }
+
+        .section-title p {
+            color: #647568;
+            margin-top: 8px;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            text-align: center;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .intro p {
+            font-size: 17px;
+        }
+
+        /* INFORMATION CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card h3 {
+            color: #20543e;
+            margin-bottom: 10px;
+        }
+
+       
+/* UPDATED THREATS DESIGN */
+
+.threats {
+    background: #e5eee4;
+}
+
+.threats .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.threats .card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.threats .card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.threats .card-content {
+    padding: 22px;
+}
+
+.threats .card h3 {
+    color: #20543e;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 550px) {
+    .threats .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+        /* SPECIES SECTION */
+
+        .species {
+            background: #f4f8f3;
+        }
+
+        .species .card img {
+            height: 220px;
+        }
+
+        /* SOLUTIONS */
+
+        .solutions {
+            background: #20543e;
+            color: white;
+        }
+
+        .solutions .section-title h2,
+        .solutions .section-title p {
+            color: white;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .solution {
+            padding: 23px;
+            background: #2c674c;
+            border-radius: 10px;
+        }
+
+        .solution h3 {
+            margin-bottom: 8px;
+            color: #bce5b5;
+        }
+
+        /* CONCLUSION */
+
+        .conclusion {
+            text-align: center;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #102c23;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .cards,
+            .solution-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 55px 7%;
+            }
+
+            .hero {
+                min-height: 480px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="logo">🌿 Biodiversity PH</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#threats">Threats</a>
+            <a href="#species">Species</a>
+            <a href="#solutions">Solutions</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <h1>Biodiversity Loss in the Asia-Pacific</h1>
+
+            <p>
+                Exploring the growing environmental challenges
+                affecting the Philippines and its unique wildlife,
+                forests, and marine ecosystems.
+            </p>
+
+            <button onclick="document.getElementById('about').scrollIntoView()">
+                Explore More
+            </button>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-title">
+            <h2>Understanding Biodiversity Loss</h2>
+            <p>Why protecting nature matters</p>
+        </div>
+
+        <div class="intro">
+            <p>
+                Biodiversity refers to the variety of living organisms
+                found on Earth, including plants, animals, and
+                microorganisms. The Philippines is one of the world's
+                megadiverse countries, containing many species that
+                cannot be found anywhere else.
+            </p>
+
+            <br>
+
+            <p>
+                However, biodiversity in the Philippines is increasingly
+                threatened by deforestation, habitat destruction,
+                pollution, overfishing, and climate change. These
+                environmental problems affect wildlife, natural
+                resources, and the livelihoods of local communities.
+            </p>
+        </div>
+    </section>
+
+    <!-- IMPORTANCE -->
+    <section style="background: #e5eee4;">
+        <div class="section-title">
+            <h2>Why Is Biodiversity Important?</h2>
+            <p>Nature provides essential resources for life.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-content">
+                    <h3>🌳 Healthy Ecosystems</h3>
+                    <p>
+                        Forests and other natural habitats help maintain
+                        ecological balance and provide shelter for
+                        different species.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-content">
+                    <h3>💧 Natural Resources</h3>
+                    <p>
+                        Nature provides food, clean water, medicine,
+                        and other resources needed by people.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-content">
+                    <h3>🌏 Environmental Protection</h3>
+                    <p>
+                        Forests, wetlands, and coral reefs help protect
+                        communities from floods, coastal erosion,
+                        and other environmental threats.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- THREATS -->
+    
+<!-- THREATS SECTION -->
+<section class="threats" id="threats">
+
+    <div class="section-title">
+        <h2>Major Causes of Biodiversity Loss</h2>
+        <p>Human activities that threaten the environment</p>
+    </div>
+
+    <div class="cards">
+
+        <!-- DEFORESTATION -->
+        <div class="card">
+            <img
+                src="https://elperuano.pe/fotografia/thumbnail/2021/07/09/000122992M.jpg"
+                alt="Forestry worker cutting down a tree">
+
+            <div class="card-content">
+                <h3>🌲 1. Deforestation</h3>
+                <p>
+                    Cutting down trees for logging, agriculture,
+                    and construction destroys forests and the
+                    natural habitats of wildlife.
+                </p>
+            </div>
+        </div>
+
+        <!-- POLLUTION -->
+        <div class="card">
+            <img
+                src="https://static.wixstatic.com/media/449d3e_bedfca0cfff542aba8a2836c6fe565d9~mv2.png/v1/fill/w_1000%2Ch_668%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01/449d3e_bedfca0cfff542aba8a2836c6fe565d9~mv2.png"
+                alt="Volunteers collecting garbage on a beach">
+
+            <div class="card-content">
+                <h3>🏭 2. Pollution</h3>
+                <p>
+                    Improper waste disposal and plastic pollution
+                    contaminate rivers and oceans, harming
+                    marine animals and other organisms.
+                </p>
+            </div>
+        </div>
+
+        <!-- OVERFISHING -->
+        <div class="card">
+            <img
+                src="https://i0.wp.com/rmn.ph/wp-content/uploads/2022/03/Mangingisda.jpg?fit=1280%2C720&ssl=1"
+                alt="Filipino fishermen handling fishing nets">
+
+            <div class="card-content">
+                <h3>🐟 3. Overfishing</h3>
+                <p>
+                    Excessive fishing reduces fish populations
+                    and disturbs marine food chains. Destructive
+                    fishing practices can also damage coral reefs.
+                </p>
+            </div>
+        </div>
+
+        <!-- CLIMATE CHANGE -->
+        <div class="card">
+            <img
+                src="https://dialogue.earth/content/uploads/2020/05/worker-from-beiyuan.jpg"
+                alt="Industrial workers near factory smokestacks">
+
+            <div class="card-content">
+                <h3>🌡️ 4. Climate Change</h3>
+                <p>
+                    Activities that release greenhouse gases,
+                    such as burning fossil fuels, contribute to
+                    global warming and changes in weather patterns.
+                </p>
+            </div>
+        </div>
+
+        <!-- HABITAT DESTRUCTION -->
+        <div class="card">
+            <img
+                src="https://robinsonsjewelers.com/cdn/shop/articles/the-environmental-impact-of-diamond-mining---lab-diamonds-to-the-rescue_6180453817712279261_20250317.jpg?v=1742346006&width=1024"
+                alt="Workers and machinery in an open-pit mine">
+
+            <div class="card-content">
+                <h3>⛏️ 5. Habitat Destruction</h3>
+                <p>
+                    Mining, construction, and land development
+                    destroy or divide natural habitats, leaving
+                    wildlife with fewer places to live.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <!-- EFFECTS -->
+    <section style="background: #e5eee4;">
+
+        <div class="section-title">
+            <h2>Effects of Biodiversity Loss</h2>
+            <p>How environmental damage affects people and nature</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-content">
+                    <h3>🐾 Wildlife Extinction</h3>
+                    <p>
+                        Species may become endangered or extinct
+                        when their habitats are destroyed and
+                        their populations decline.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-content">
+                    <h3>🌊 Ecosystem Imbalance</h3>
+                    <p>
+                        The loss of certain species can disrupt
+                        food chains and weaken the natural balance
+                        of ecosystems.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-content">
+                    <h3>👨‍👩‍👧 Community Impact</h3>
+                    <p>
+                        Communities that depend on forests,
+                        agriculture, and fishing may experience
+                        reduced income and fewer natural resources.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section class="solutions" id="solutions">
+
+        <div class="section-title">
+            <h2>How Can We Help?</h2>
+            <p>Small actions can contribute to a healthier environment.</p>
+        </div>
+
+        <div class="solution-grid">
+
+            <div class="solution">
+                <h3>🌱 Plant and Protect Trees</h3>
+                <p>
+                    Participate in tree-planting activities
+                    and support forest conservation programs.
+                </p>
+            </div>
+
+            <div class="solution">
+                <h3>♻️ Reduce Plastic Waste</h3>
+                <p>
+                    Practice proper waste disposal, recycling,
+                    and reducing single-use plastics.
+                </p>
+            </div>
+
+            <div class="solution">
+                <h3>🐢 Protect Wildlife</h3>
+                <p>
+                    Support wildlife protection programs
+                    and avoid activities that harm endangered species.
+                </p>
+            </div>
+
+            <div class="solution">
+                <h3>🌊 Protect Marine Ecosystems</h3>
+                <p>
+                    Support sustainable fishing and participate
+                    in coastal and marine clean-up activities.
+                </p>
+            </div>
+
+            <div class="solution">
+                <h3>📚 Spread Awareness</h3>
+                <p>
+                    Educate others about biodiversity loss
+                    and the importance of protecting nature.
+                </p>
+            </div>
+
+            <div class="solution">
+                <h3>🤝 Support Conservation</h3>
+                <p>
+                    Participate in community projects and
+                    support organizations protecting natural habitats.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section>
+        <div class="section-title">
+            <h2>Our Responsibility</h2>
+        </div>
+
+        <div class="conclusion">
+            <p>
+                Biodiversity loss is a serious environmental issue
+                affecting the Philippines and the wider Asia-Pacific
+                region. Protecting our forests, oceans, and wildlife
+                is important for maintaining a healthy environment
+                and ensuring that future generations can enjoy
+                the benefits of nature.
+            </p>
+
+            <br>
+
+            <h3 style="color: #20543e;">
+                "Protect Nature Today, Preserve Life Tomorrow."
+            </h3>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>🌿 Biodiversity Awareness Philippines</p>
+        <p>Protecting Wildlife. Preserving Ecosystems. Securing Our Future.</p>
+        <p>&copy; <span id="year"></span> Biodiversity PH | Educational Website</p>
+    </footer>
+
+    <script>
+        // Automatically display the current year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
